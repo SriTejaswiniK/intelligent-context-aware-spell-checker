@@ -95,7 +95,11 @@ def test_home_and_health_endpoints():
     app = create_app(lambda _name: FakeEngine())
     client = app.test_client()
 
-    assert client.get("/").get_json()["endpoints"]["check"] == "POST /check"
+    home = client.get("/")
+    assert home.status_code == 200
+    assert home.mimetype == "text/html"
+    assert b'id="check-btn"' in home.data
+    assert client.get("/api").get_json()["endpoints"]["check"] == "POST /check"
     assert client.get("/health").get_json() == {"status": "ok"}
 
 
