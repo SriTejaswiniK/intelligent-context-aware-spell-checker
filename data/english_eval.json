@@ -1,0 +1,631 @@
+{
+  "_description": "Labelled English evaluation set. 6 required categories x 7 sentences.",
+  "_schema": "token_index = 0-based index over word tokens (nlp_engine.detector.tokenize, punctuation skipped). type = non_word | real_word. split = dev (we tune parameters on this) | test (report on this).",
+  "_categories": [
+    "non_word",
+    "real_word",
+    "multiple_errors",
+    "proper_noun_domain",
+    "ambiguous_candidates",
+    "clean"
+  ],
+  "sentences": [
+    {
+      "id": "en_001",
+      "category": "non_word",
+      "split": "dev",
+      "input": "I will recieve the report by Friday.",
+      "expected": "I will receive the report by Friday.",
+      "errors": [
+        {
+          "token_index": 2,
+          "wrong": "recieve",
+          "correct": "receive",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_002",
+      "category": "non_word",
+      "split": "test",
+      "input": "The professor gave a definately clear explanation.",
+      "expected": "The professor gave a definitely clear explanation.",
+      "errors": [
+        {
+          "token_index": 4,
+          "wrong": "definately",
+          "correct": "definitely",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_003",
+      "category": "non_word",
+      "split": "dev",
+      "input": "She was embarassed by the mistake.",
+      "expected": "She was embarrassed by the mistake.",
+      "errors": [
+        {
+          "token_index": 2,
+          "wrong": "embarassed",
+          "correct": "embarrassed",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_004",
+      "category": "non_word",
+      "split": "test",
+      "input": "We need to seperate the training and test data.",
+      "expected": "We need to separate the training and test data.",
+      "errors": [
+        {
+          "token_index": 3,
+          "wrong": "seperate",
+          "correct": "separate",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_005",
+      "category": "non_word",
+      "split": "dev",
+      "input": "The meeting is tomorow morning.",
+      "expected": "The meeting is tomorrow morning.",
+      "errors": [
+        {
+          "token_index": 3,
+          "wrong": "tomorow",
+          "correct": "tomorrow",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_006",
+      "category": "non_word",
+      "split": "test",
+      "input": "The hotel offers free acommodation for students.",
+      "expected": "The hotel offers free accommodation for students.",
+      "errors": [
+        {
+          "token_index": 4,
+          "wrong": "acommodation",
+          "correct": "accommodation",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_007",
+      "category": "non_word",
+      "split": "dev",
+      "input": "It is neccessary to save the file before closing.",
+      "expected": "It is necessary to save the file before closing.",
+      "errors": [
+        {
+          "token_index": 2,
+          "wrong": "neccessary",
+          "correct": "necessary",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_008",
+      "category": "real_word",
+      "split": "dev",
+      "input": "Their going to the lab tomorrow.",
+      "expected": "They're going to the lab tomorrow.",
+      "errors": [
+        {
+          "token_index": 0,
+          "wrong": "Their",
+          "correct": "They're",
+          "type": "real_word"
+        }
+      ]
+    },
+    {
+      "id": "en_009",
+      "category": "real_word",
+      "split": "test",
+      "input": "I want to here the lecture again.",
+      "expected": "I want to hear the lecture again.",
+      "errors": [
+        {
+          "token_index": 3,
+          "wrong": "here",
+          "correct": "hear",
+          "type": "real_word"
+        }
+      ]
+    },
+    {
+      "id": "en_010",
+      "category": "real_word",
+      "split": "dev",
+      "input": "The weather was nicer then yesterday.",
+      "expected": "The weather was nicer than yesterday.",
+      "errors": [
+        {
+          "token_index": 4,
+          "wrong": "then",
+          "correct": "than",
+          "type": "real_word"
+        }
+      ]
+    },
+    {
+      "id": "en_011",
+      "category": "real_word",
+      "split": "test",
+      "input": "Everyone accept Ravi submitted the form.",
+      "expected": "Everyone except Ravi submitted the form.",
+      "errors": [
+        {
+          "token_index": 1,
+          "wrong": "accept",
+          "correct": "except",
+          "type": "real_word"
+        }
+      ]
+    },
+    {
+      "id": "en_012",
+      "category": "real_word",
+      "split": "dev",
+      "input": "The medicine had a positive affect on the patient.",
+      "expected": "The medicine had a positive effect on the patient.",
+      "errors": [
+        {
+          "token_index": 5,
+          "wrong": "affect",
+          "correct": "effect",
+          "type": "real_word"
+        }
+      ]
+    },
+    {
+      "id": "en_013",
+      "category": "real_word",
+      "split": "test",
+      "input": "She lead the team to victory last year.",
+      "expected": "She led the team to victory last year.",
+      "errors": [
+        {
+          "token_index": 1,
+          "wrong": "lead",
+          "correct": "led",
+          "type": "real_word"
+        }
+      ]
+    },
+    {
+      "id": "en_014",
+      "category": "real_word",
+      "split": "dev",
+      "input": "The exam was to difficult for most students.",
+      "expected": "The exam was too difficult for most students.",
+      "errors": [
+        {
+          "token_index": 3,
+          "wrong": "to",
+          "correct": "too",
+          "type": "real_word"
+        }
+      ]
+    },
+    {
+      "id": "en_015",
+      "category": "multiple_errors",
+      "split": "dev",
+      "input": "I recieved the pakage yesterday.",
+      "expected": "I received the package yesterday.",
+      "errors": [
+        {
+          "token_index": 1,
+          "wrong": "recieved",
+          "correct": "received",
+          "type": "non_word"
+        },
+        {
+          "token_index": 3,
+          "wrong": "pakage",
+          "correct": "package",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_016",
+      "category": "multiple_errors",
+      "split": "test",
+      "input": "The studnets definately recieved their grades.",
+      "expected": "The students definitely received their grades.",
+      "errors": [
+        {
+          "token_index": 1,
+          "wrong": "studnets",
+          "correct": "students",
+          "type": "non_word"
+        },
+        {
+          "token_index": 2,
+          "wrong": "definately",
+          "correct": "definitely",
+          "type": "non_word"
+        },
+        {
+          "token_index": 3,
+          "wrong": "recieved",
+          "correct": "received",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_017",
+      "category": "multiple_errors",
+      "split": "dev",
+      "input": "Their are many mistkes in this documnet.",
+      "expected": "There are many mistakes in this document.",
+      "errors": [
+        {
+          "token_index": 0,
+          "wrong": "Their",
+          "correct": "There",
+          "type": "real_word"
+        },
+        {
+          "token_index": 3,
+          "wrong": "mistkes",
+          "correct": "mistakes",
+          "type": "non_word"
+        },
+        {
+          "token_index": 6,
+          "wrong": "documnet",
+          "correct": "document",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_018",
+      "category": "multiple_errors",
+      "split": "test",
+      "input": "The algorithim runs to slowly on lage files.",
+      "expected": "The algorithm runs too slowly on large files.",
+      "errors": [
+        {
+          "token_index": 1,
+          "wrong": "algorithim",
+          "correct": "algorithm",
+          "type": "non_word"
+        },
+        {
+          "token_index": 3,
+          "wrong": "to",
+          "correct": "too",
+          "type": "real_word"
+        },
+        {
+          "token_index": 6,
+          "wrong": "lage",
+          "correct": "large",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_019",
+      "category": "multiple_errors",
+      "split": "dev",
+      "input": "Whitch on is the corect answer?",
+      "expected": "Which one is the correct answer?",
+      "errors": [
+        {
+          "token_index": 0,
+          "wrong": "Whitch",
+          "correct": "Which",
+          "type": "non_word"
+        },
+        {
+          "token_index": 1,
+          "wrong": "on",
+          "correct": "one",
+          "type": "real_word"
+        },
+        {
+          "token_index": 4,
+          "wrong": "corect",
+          "correct": "correct",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_020",
+      "category": "multiple_errors",
+      "split": "test",
+      "input": "He sead that the quite studnet was absent.",
+      "expected": "He said that the quiet student was absent.",
+      "errors": [
+        {
+          "token_index": 1,
+          "wrong": "sead",
+          "correct": "said",
+          "type": "non_word"
+        },
+        {
+          "token_index": 4,
+          "wrong": "quite",
+          "correct": "quiet",
+          "type": "real_word"
+        },
+        {
+          "token_index": 5,
+          "wrong": "studnet",
+          "correct": "student",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_021",
+      "category": "multiple_errors",
+      "split": "dev",
+      "input": "We beleive the resutls are acurate.",
+      "expected": "We believe the results are accurate.",
+      "errors": [
+        {
+          "token_index": 1,
+          "wrong": "beleive",
+          "correct": "believe",
+          "type": "non_word"
+        },
+        {
+          "token_index": 3,
+          "wrong": "resutls",
+          "correct": "results",
+          "type": "non_word"
+        },
+        {
+          "token_index": 5,
+          "wrong": "acurate",
+          "correct": "accurate",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_022",
+      "category": "proper_noun_domain",
+      "split": "dev",
+      "input": "Dr. Venkatesh presented the results at BITS Pilani.",
+      "expected": "Dr. Venkatesh presented the results at BITS Pilani.",
+      "errors": []
+    },
+    {
+      "id": "en_023",
+      "category": "proper_noun_domain",
+      "split": "test",
+      "input": "Priyanka and Arjun deployed the model on AWS Lambda.",
+      "expected": "Priyanka and Arjun deployed the model on AWS Lambda.",
+      "errors": []
+    },
+    {
+      "id": "en_024",
+      "category": "proper_noun_domain",
+      "split": "dev",
+      "input": "The Verisk team used PyTorch and HuggingFace for fine-tuning.",
+      "expected": "The Verisk team used PyTorch and HuggingFace for fine-tuning.",
+      "errors": []
+    },
+    {
+      "id": "en_025",
+      "category": "proper_noun_domain",
+      "split": "test",
+      "input": "Sachin visited Visakhapatnam and Tiruvannamalai last month.",
+      "expected": "Sachin visited Visakhapatnam and Tiruvannamalai last month.",
+      "errors": []
+    },
+    {
+      "id": "en_026",
+      "category": "proper_noun_domain",
+      "split": "dev",
+      "input": "We compared BERT and DistilBERT on the SQuAD benchmark.",
+      "expected": "We compared BERT and DistilBERT on the SQuAD benchmark.",
+      "errors": []
+    },
+    {
+      "id": "en_027",
+      "category": "proper_noun_domain",
+      "split": "test",
+      "input": "Kavya trained the clasifier using scikit-learn on Colab.",
+      "expected": "Kavya trained the classifier using scikit-learn on Colab.",
+      "errors": [
+        {
+          "token_index": 3,
+          "wrong": "clasifier",
+          "correct": "classifier",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_028",
+      "category": "proper_noun_domain",
+      "split": "dev",
+      "input": "Meera works at Infosys in Bengaluru and studies NLP part-time.",
+      "expected": "Meera works at Infosys in Bengaluru and studies NLP part-time.",
+      "errors": []
+    },
+    {
+      "id": "en_029",
+      "category": "ambiguous_candidates",
+      "split": "dev",
+      "input": "The wether is lovely today.",
+      "expected": "The weather is lovely today.",
+      "errors": [
+        {
+          "token_index": 1,
+          "wrong": "wether",
+          "correct": "weather",
+          "type": "real_word"
+        }
+      ]
+    },
+    {
+      "id": "en_030",
+      "category": "ambiguous_candidates",
+      "split": "test",
+      "input": "Let me know wether you can attend.",
+      "expected": "Let me know whether you can attend.",
+      "errors": [
+        {
+          "token_index": 3,
+          "wrong": "wether",
+          "correct": "whether",
+          "type": "real_word"
+        }
+      ]
+    },
+    {
+      "id": "en_031",
+      "category": "ambiguous_candidates",
+      "split": "dev",
+      "input": "The tem won the match.",
+      "expected": "The team won the match.",
+      "errors": [
+        {
+          "token_index": 1,
+          "wrong": "tem",
+          "correct": "team",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_032",
+      "category": "ambiguous_candidates",
+      "split": "test",
+      "input": "Please fil out the form.",
+      "expected": "Please fill out the form.",
+      "errors": [
+        {
+          "token_index": 1,
+          "wrong": "fil",
+          "correct": "fill",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_033",
+      "category": "ambiguous_candidates",
+      "split": "dev",
+      "input": "The bord approved the budget.",
+      "expected": "The board approved the budget.",
+      "errors": [
+        {
+          "token_index": 1,
+          "wrong": "bord",
+          "correct": "board",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_034",
+      "category": "ambiguous_candidates",
+      "split": "test",
+      "input": "I thnk we should leave early.",
+      "expected": "I think we should leave early.",
+      "errors": [
+        {
+          "token_index": 1,
+          "wrong": "thnk",
+          "correct": "think",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_035",
+      "category": "ambiguous_candidates",
+      "split": "dev",
+      "input": "The modle was trained on a large corpus.",
+      "expected": "The model was trained on a large corpus.",
+      "errors": [
+        {
+          "token_index": 1,
+          "wrong": "modle",
+          "correct": "model",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "en_036",
+      "category": "clean",
+      "split": "dev",
+      "input": "The model converged after ten epochs.",
+      "expected": "The model converged after ten epochs.",
+      "errors": []
+    },
+    {
+      "id": "en_037",
+      "category": "clean",
+      "split": "test",
+      "input": "Their results were better than ours.",
+      "expected": "Their results were better than ours.",
+      "errors": []
+    },
+    {
+      "id": "en_038",
+      "category": "clean",
+      "split": "dev",
+      "input": "We're going to submit the assignment on time.",
+      "expected": "We're going to submit the assignment on time.",
+      "errors": []
+    },
+    {
+      "id": "en_039",
+      "category": "clean",
+      "split": "test",
+      "input": "She can't believe it's already December.",
+      "expected": "She can't believe it's already December.",
+      "errors": []
+    },
+    {
+      "id": "en_040",
+      "category": "clean",
+      "split": "dev",
+      "input": "The principal reviewed the principle behind the policy.",
+      "expected": "The principal reviewed the principle behind the policy.",
+      "errors": []
+    },
+    {
+      "id": "en_041",
+      "category": "clean",
+      "split": "test",
+      "input": "Please accept the changes except the last one.",
+      "expected": "Please accept the changes except the last one.",
+      "errors": []
+    },
+    {
+      "id": "en_042",
+      "category": "clean",
+      "split": "dev",
+      "input": "Whether the weather improves is uncertain.",
+      "expected": "Whether the weather improves is uncertain.",
+      "errors": []
+    }
+  ]
+}
