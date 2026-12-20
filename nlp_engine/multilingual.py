@@ -4,14 +4,12 @@ Two gates that stop the English model from "forcing" an English word onto Hindi 
 (tha -> the, hai -> hay, kal -> kale):
 
   1. decide_before_ranking(): Unicode-script gate + Romanized-Hindi lexicon gate (data/hinglish_vocab.txt)
-        - non-Latin script (e.g. Devanagari)                         -> bypass
-        - token in lexicon and NOT an English word                   -> bypass (strong Hindi cue)
-        - token in lexicon and ALSO an English word (main, agar...)  -> bypass only if the sentence is code-mixed
-  2. low_english_fit(): after ranking, an English OOV token whose best English candidate is poor, inside a
-        code-mixed sentence, is left alone (LID confidence gate) instead of being "corrected".
-
-A sentence is code-mixed when it has >= 1 strong Hindi cue (lexicon word that is not English)
-or >= 2 lexicon words in total.
+        - non-Latin script (e.g. Devanagari)                                  -> bypass
+        - lexicon word AND >= 1 other lexicon word in the sentence (code-mixed) -> bypass
+          (covers words that are also English: main, agar, ...)
+  2. low_english_fit(): after candidate generation, an English-OOV token in a sentence with Hindi evidence is left
+        alone unless it LOOKS LIKE AN ENGLISH TYPO (best candidate 1 edit away, word >= 4 letters).
+        So 'tomorow' in a Hinglish sentence is still corrected, while 'plz' / 'kl' / 'rhe' are not "corrected".
 """
 from __future__ import annotations
 
@@ -63,11 +61,31 @@ def is_strong_hindi_cue(token: str) -> bool:
     return t in load_lexicon() and t not in get_vocab()
 
 
-def is_code_mixed(sentence_tokens: Iterable[str]) -> bool:
+def _others(token: str, sentence_tokens: Iterable[str]) -> list:
+    """Lower-cased sentence tokens with one occurrence of `token` removed."""
     toks = [t.lower() for t in sentence_tokens]
-    lex = [t for t in toks if t in load_lexicon()]
-    cues = [t for t in lex if t not in get_vocab()]
-    return len(cues) >= 1 or len(lex) >= 2
+    try:
+        toks.remove(token.lower())
+    except ValueError:
+        pass
+    return toks
+
+
+def n_lexicon_tokens(tokens: Iterable[str]) -> int:
+    lex = load_lexicon()
+    return sum(1 for t in tokens if t.lower() in lex)
+
+
+def is_code_mixed(sentence_tokens: Iterable[str]) -> bool:
+    """>= 2 Romanized-Hindi lexicon words in the sentence (one stray lexicon hit is not enough: lexicon words can
+    collide with English typos, e.g. 'lage' = Hindi 'lage' but also a typo of 'large')."""
+    return n_lexicon_tokens(sentence_tokens) >= 2
+
+
+def looks_like_english_typo(edit_dist: int, word_len: int) -> bool:
+    """An OOV token is treated as an English typo only when its best English candidate is ONE edit away and the word is
+    long enough for that to be meaningful (distance-1 neighbours of 1-3 letter tokens are mostly noise)."""
+    return edit_dist <= 1 and word_len >= 4
 
 
 @dataclass
@@ -78,20 +96,22 @@ class GateDecision:
 
 
 def decide_before_ranking(token: str, sentence_tokens: Iterable[str]) -> GateDecision:
+    """Gate applied BEFORE candidate generation (cheap, lexicon/script based)."""
     sentence_tokens = list(sentence_tokens)
     if script_of(token) not in ("LATIN", "OTHER"):
         return GateDecision(True, f"non-Latin script ({script_of(token).title()})", 1.0)
     t = token.lower()
-    if t in load_lexicon():
+    if t in load_lexicon() and n_lexicon_tokens(_others(token, sentence_tokens)) >= 1:
+        # the token AND at least one other word of the sentence are Romanized Hindi -> code-mixed sentence
         if t not in get_vocab():
-            return GateDecision(True, "Romanized Hindi word (not an English word)", 0.95)
-        if is_code_mixed(sentence_tokens):
-            return GateDecision(True, "Romanized Hindi word in a code-mixed sentence", 0.80)
+            return GateDecision(True, "Romanized Hindi word (not an English word) in a code-mixed sentence", 0.95)
+        return GateDecision(True, "Romanized Hindi word in a code-mixed sentence", 0.80)
     return GateDecision(False)
 
 
-def low_english_fit(sentence_tokens: Iterable[str], best_candidate_score: float, threshold: float = 0.60) -> GateDecision:
-    """Post-ranking gate for OOV tokens that are not in the lexicon (e.g. 'jaunga' spelt 'jaaunga')."""
-    if is_code_mixed(sentence_tokens) and best_candidate_score < threshold:
-        return GateDecision(True, "no good English candidate in a code-mixed sentence", 0.70)
+def low_english_fit(sentence_tokens: Iterable[str], best_edit_dist: int, word_len: int) -> GateDecision:
+    """Gate applied AFTER candidate generation, only for English-OOV tokens: if the sentence shows Hindi evidence
+    (>= 1 lexicon word) and the token does not look like an English typo, leave it alone (LID confidence gate)."""
+    if n_lexicon_tokens(sentence_tokens) >= 1 and not looks_like_english_typo(best_edit_dist, word_len):
+        return GateDecision(True, "no close English candidate in a sentence with Hindi evidence", 0.70)
     return GateDecision(False)

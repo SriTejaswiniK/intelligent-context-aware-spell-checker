@@ -1,0 +1,280 @@
+{
+  "_description": "Labelled multilingual evaluation set : English + Hindi (Devanagari and Romanized Hinglish).",
+  "_schema": "Same as english_eval.json. Romanized spelling variants (kl, rhe, plz...) are treated as VALID and must stay unchanged.",
+  "language_pair": "en-hi",
+  "_categories": [
+    "pure_native",
+    "code_mixed",
+    "transliterated",
+    "ambiguous_cross_lingual",
+    "clean_control"
+  ],
+  "sentences": [
+    {
+      "id": "hi_001",
+      "category": "pure_native",
+      "split": "dev",
+      "input": "आज मौसम बहुत सहुावना है",
+      "expected": "आज मौसम बहुत सुहावना है",
+      "errors": [
+        {
+          "token_index": 3,
+          "wrong": "सहुावना",
+          "correct": "सुहावना",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "hi_002",
+      "category": "pure_native",
+      "split": "test",
+      "input": "हमारी कक्षा सुबह नौ बजे शरू होती है",
+      "expected": "हमारी कक्षा सुबह नौ बजे शुरू होती है",
+      "errors": [
+        {
+          "token_index": 5,
+          "wrong": "शरू",
+          "correct": "शुरू",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "hi_003",
+      "category": "pure_native",
+      "split": "dev",
+      "input": "वह रोज़ सुबह पार्क में टहलने जाता है",
+      "expected": "वह रोज़ सुबह पार्क में टहलने जाता है",
+      "errors": []
+    },
+    {
+      "id": "hi_004",
+      "category": "pure_native",
+      "split": "test",
+      "input": "छात्रों को समय पर असाइनमेंट जमा करना चाहिए",
+      "expected": "छात्रों को समय पर असाइनमेंट जमा करना चाहिए",
+      "errors": []
+    },
+    {
+      "id": "hi_005",
+      "category": "code_mixed",
+      "split": "dev",
+      "input": "Kal ka lecture bahut informative tha but assignment tough hai",
+      "expected": "Kal ka lecture bahut informative tha but assignment tough hai",
+      "errors": [],
+      "note": "English-only model tends to force tha->the, hai->has/hair, bahut->baht"
+    },
+    {
+      "id": "hi_006",
+      "category": "code_mixed",
+      "split": "test",
+      "input": "Mujhe lagta hai ki yeh assignmnt kal tak submit karna padega",
+      "expected": "Mujhe lagta hai ki yeh assignment kal tak submit karna padega",
+      "errors": [
+        {
+          "token_index": 5,
+          "wrong": "assignmnt",
+          "correct": "assignment",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "hi_007",
+      "category": "code_mixed",
+      "split": "dev",
+      "input": "Meeting ka time tomorow subah 10 baje hai",
+      "expected": "Meeting ka time tomorrow subah 10 baje hai",
+      "errors": [
+        {
+          "token_index": 3,
+          "wrong": "tomorow",
+          "correct": "tomorrow",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "hi_008",
+      "category": "code_mixed",
+      "split": "test",
+      "input": "Aap please mujhe report recieve karne ke baad bata dena",
+      "expected": "Aap please mujhe report receive karne ke baad bata dena",
+      "errors": [
+        {
+          "token_index": 4,
+          "wrong": "recieve",
+          "correct": "receive",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "hi_009",
+      "category": "code_mixed",
+      "split": "dev",
+      "input": "Yeh model bahut accurate hai lekin training time zyada hai",
+      "expected": "Yeh model bahut accurate hai lekin training time zyada hai",
+      "errors": []
+    },
+    {
+      "id": "hi_010",
+      "category": "code_mixed",
+      "split": "test",
+      "input": "Server down tha isliye databse update nahi hua",
+      "expected": "Server down tha isliye database update nahi hua",
+      "errors": [
+        {
+          "token_index": 4,
+          "wrong": "databse",
+          "correct": "database",
+          "type": "non_word"
+        }
+      ]
+    },
+    {
+      "id": "hi_011",
+      "category": "transliterated",
+      "split": "dev",
+      "input": "mujhe kal office jana hai",
+      "expected": "mujhe kal office jana hai",
+      "errors": []
+    },
+    {
+      "id": "hi_012",
+      "category": "transliterated",
+      "split": "test",
+      "input": "Kal subah plz mujhe call krdo",
+      "expected": "Kal subah plz mujhe call krdo",
+      "errors": [],
+      "note": "'plz' is SMS-style; gold keeps it unchanged (we do not normalise chat abbreviations)"
+    },
+    {
+      "id": "hi_013",
+      "category": "transliterated",
+      "split": "dev",
+      "input": "Kya aap mujhe notes bhej sakte ho",
+      "expected": "Kya aap mujhe notes bhej sakte ho",
+      "errors": []
+    },
+    {
+      "id": "hi_014",
+      "category": "transliterated",
+      "split": "test",
+      "input": "Hum log kl market jaa rhe hain",
+      "expected": "Hum log kl market jaa rhe hain",
+      "errors": [],
+      "note": "kl/jaa/rhe are SMS spelling variants of kal/ja/rahe: valid, must stay unchanged"
+    },
+    {
+      "id": "hi_015",
+      "category": "transliterated",
+      "split": "dev",
+      "input": "Yaar ye question bohot tricky hai samajh nahi aa raha",
+      "expected": "Yaar ye question bohot tricky hai samajh nahi aa raha",
+      "errors": []
+    },
+    {
+      "id": "hi_016",
+      "category": "ambiguous_cross_lingual",
+      "split": "dev",
+      "input": "Main kal office jaunga",
+      "expected": "Main kal office jaunga",
+      "errors": [],
+      "note": "'main' = Hindi 'I' (also an English word)"
+    },
+    {
+      "id": "hi_017",
+      "category": "ambiguous_cross_lingual",
+      "split": "test",
+      "input": "The main road is closed today",
+      "expected": "The main road is closed today",
+      "errors": [],
+      "note": "'main' as an English word: must NOT be bypassed"
+    },
+    {
+      "id": "hi_018",
+      "category": "ambiguous_cross_lingual",
+      "split": "dev",
+      "input": "Agar tum free ho toh call karna",
+      "expected": "Agar tum free ho toh call karna",
+      "errors": [],
+      "note": "'agar' = Hindi 'if' (also English 'agar')"
+    },
+    {
+      "id": "hi_019",
+      "category": "ambiguous_cross_lingual",
+      "split": "test",
+      "input": "Are yaar, tum itni jaldi kyun ja rahe ho",
+      "expected": "Are yaar, tum itni jaldi kyun ja rahe ho",
+      "errors": [],
+      "note": "'Are' = Hindi interjection, not the English verb"
+    },
+    {
+      "id": "hi_020",
+      "category": "ambiguous_cross_lingual",
+      "split": "dev",
+      "input": "Is hafte ka mausam accha hai",
+      "expected": "Is hafte ka mausam accha hai",
+      "errors": [],
+      "note": "'Is' = Hindi 'this', not the English verb"
+    },
+    {
+      "id": "hi_021",
+      "category": "ambiguous_cross_lingual",
+      "split": "test",
+      "input": "Main ye form kal subit karunga",
+      "expected": "Main ye form kal submit karunga",
+      "errors": [
+        {
+          "token_index": 4,
+          "wrong": "subit",
+          "correct": "submit",
+          "type": "non_word"
+        }
+      ],
+      "note": "ambiguous 'main' next to a real English typo"
+    },
+    {
+      "id": "hi_022",
+      "category": "clean_control",
+      "split": "dev",
+      "input": "आज मौसम बहुत अच्छा है",
+      "expected": "आज मौसम बहुत अच्छा है",
+      "errors": []
+    },
+    {
+      "id": "hi_023",
+      "category": "clean_control",
+      "split": "test",
+      "input": "The deadline is tomorrow, so please submit your assignment today.",
+      "expected": "The deadline is tomorrow, so please submit your assignment today.",
+      "errors": []
+    },
+    {
+      "id": "hi_024",
+      "category": "clean_control",
+      "split": "dev",
+      "input": "Mujhe yeh project pasand aaya, great work team",
+      "expected": "Mujhe yeh project pasand aaya, great work team",
+      "errors": []
+    },
+    {
+      "id": "hi_025",
+      "category": "clean_control",
+      "split": "test",
+      "input": "वह अपने दोस्तों के साथ cricket खेल रहा है",
+      "expected": "वह अपने दोस्तों के साथ cricket खेल रहा है",
+      "errors": []
+    },
+    {
+      "id": "hi_026",
+      "category": "clean_control",
+      "split": "dev",
+      "input": "Thank you for your support, aapka bahut shukriya",
+      "expected": "Thank you for your support, aapka bahut shukriya",
+      "errors": []
+    }
+  ]
+}
