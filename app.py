@@ -8,7 +8,7 @@ import threading
 import time
 from typing import Any, Callable, Dict, Optional, Protocol
 
-from flask import Flask, current_app, jsonify, request
+from flask import Flask, current_app, jsonify, render_template, request
 from werkzeug.exceptions import HTTPException, InternalServerError
 
 from nlp_engine import get_engine
@@ -70,6 +70,10 @@ def create_app(
 
     @app.get("/")
     def index():
+        return render_template("index.html")
+
+    @app.get("/api")
+    def api_info():
         return jsonify(
             {
                 "service": "intelligent-context-aware-spell-checker",
