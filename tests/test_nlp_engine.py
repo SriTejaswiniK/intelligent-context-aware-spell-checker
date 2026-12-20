@@ -1,6 +1,7 @@
 """Run: pytest -q tests/test_nlp_engine.py
 No model download needed: context is simulated with FakeScorer; NullScorer = no context."""
 from nlp_engine import multilingual as ml
+from nlp_engine.baseline import BaselineEngine
 from nlp_engine.candidates import generate_candidates, get_vocab
 from nlp_engine.detector import ProtectionGuard, is_non_word, split_sentences, tokenize
 from nlp_engine.ranker import NullScorer, ProposedEngine, match_case
@@ -125,3 +126,13 @@ def test_phonetic_similarity_is_graded():
 
 def test_glossary_terms_are_candidates():
     assert engine().check("The tokenizr works.")["issues"][0]["candidates"][0]["word"] == "tokenizer"
+
+
+def test_baseline_corrects_non_words_without_changing_valid_words():
+    baseline = BaselineEngine(guard=ProtectionGuard(use_spacy=False))
+
+    result = baseline.check("I will recieve the package.")
+
+    assert result["corrected_text"] == "I will receive the package."
+    assert result["meta"]["scorer"] == "dictionary-edit-distance"
+    assert result["issues"][0]["type"] == "non_word"
