@@ -177,8 +177,19 @@ class ProposedEngine:
             if not non_word and len(lw) <= 2 and lw not in _CONFUSION:
                 continue   # skip very short valid words (huge neighbourhoods, rarely the real error)
 
-            cands = generate_candidates(lw, max_edit=cfg.nonword_max_edit if non_word else cfg.realword_max_edit,
-                                        use_confusion=not non_word)
+            cands = generate_candidates(
+                lw,
+                max_edit=cfg.nonword_max_edit if non_word else cfg.realword_max_edit,
+                use_confusion=not non_word
+            )
+
+            # In code-mixed sentences, prioritise candidates with
+            # the smallest spelling edit distance. This prevents the
+            # English MLM from selecting unrelated words based on context.
+            if multilingual and non_word and ml.is_code_mixed(sent_words) and cands:
+                min_dist = min(c.edit_dist for c in cands)
+                cands = [c for c in cands if c.edit_dist == min_dist]
+
             if not cands:
                 if non_word:
                     issues.append(self._issue(tok, "non_word", "uncertain", None, 0.0, [],
