@@ -26,7 +26,7 @@ official mark allocation.
 |---|---|---|---|
 | 1 | TBD | TBD | Core NLP and ranking architect |
 | 2 | Kadiwala Vishal Bhikhubhai | 2025AA05392 | Backend, virtual lab, and integration lead |
-| 3 | TBD | TBD | Frontend and interactive UX developer |
+| 3 | Kadu Prasad Pralhad | 2025AA05195 | Frontend and interactive UX developer |
 | 4 | TBD | TBD | Evaluation, multilingual research, and report lead |
 
 ### Member 1: Core NLP and ranking

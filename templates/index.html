@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intelligent Context-Aware Spell Checker</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Intelligent Context-Aware Spell Checker</h1>
+    <p class="subtitle">Hybrid lexical + contextual ranking: edit distance, phonetics, DistilBERT masked LM and word frequency</p>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="input-heading">
+      <h2 id="input-heading">1. Enter text</h2>
+      <label for="input-text" class="visually-hidden">Text to check</label>
+      <textarea id="input-text" rows="7" spellcheck="false"
+        placeholder="Type or paste one or more sentences, for example: I will recieve the package tomorow. Their going to the lab."></textarea>
+
+      <div class="controls">
+        <label class="control">
+          Engine
+          <select id="engine-select">
+            <option value="proposed" selected>Proposed (hybrid contextual)</option>
+            <option value="baseline">Baseline (dictionary + edit distance)</option>
+          </select>
+        </label>
+        <label class="control checkbox">
+          <input type="checkbox" id="multilingual-toggle">
+          Hinglish / code-mixed mode
+        </label>
+        <label class="control">
+          Sample
+          <select id="sample-select">
+            <option value="">Load a sample...</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="check-btn" class="btn primary">Check spelling</button>
+        <button type="button" id="clear-btn" class="btn">Clear</button>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="review-heading">
+      <div class="card-head">
+        <h2 id="review-heading">2. Review flagged words</h2>
+        <div class="bulk-actions">
+          <button type="button" id="accept-all-btn" class="btn small" disabled>Accept all suggestions</button>
+          <button type="button" id="reject-all-btn" class="btn small" disabled>Reject all</button>
+        </div>
+      </div>
+
+      <ul class="legend" aria-label="Highlight legend">
+        <li><span class="swatch non_word"></span>Non-word error</li>
+        <li><span class="swatch real_word"></span>Real-word (context) error</li>
+        <li><span class="swatch uncertain"></span>Uncertain: please confirm</li>
+        <li><span class="swatch accepted"></span>Accepted</li>
+        <li><span class="swatch rejected"></span>Kept original</li>
+      </ul>
+
+      <div id="highlighted" class="highlighted empty">Results will appear here. Click a highlighted word to see ranked candidates and choose a correction.</div>
+
+      <div id="summary" class="summary" hidden></div>
+    </section>
+
+    <section class="card" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">3. Original vs corrected text</h2>
+      <div class="compare">
+        <div class="pane">
+          <h3>Original</h3>
+          <pre id="original-text" class="text-pane"></pre>
+        </div>
+        <div class="pane">
+          <h3>Corrected <span class="hint">(updates with your decisions)</span></h3>
+          <pre id="corrected-text" class="text-pane"></pre>
+          <button type="button" id="copy-btn" class="btn small" disabled>Copy corrected text</button>
+        </div>
+      </div>
+      <p id="meta" class="meta"></p>
+    </section>
+  </main>
+
+  <div id="popover" class="popover" role="dialog" aria-labelledby="popover-title" hidden>
+    <div class="popover-head">
+      <strong id="popover-title"></strong>
+      <button type="button" class="icon-btn" id="popover-close" aria-label="Close">&times;</button>
+    </div>
+    <p id="popover-badges" class="badges"></p>
+    <p id="popover-explanation" class="explanation"></p>
+    <table class="candidates">
+      <caption class="visually-hidden">Ranked correction candidates</caption>
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Candidate</th>
+          <th scope="col">Score</th>
+          <th scope="col" title="Feature values: edit similarity / phonetic match / context probability / frequency">E / P / C / F</th>
+        </tr>
+      </thead>
+      <tbody id="popover-candidates"></tbody>
+    </table>
+    <p id="popover-no-candidates" class="muted" hidden>No dictionary candidate was found. Use a custom edit or keep the original word.</p>
+    <div class="popover-actions">
+      <button type="button" class="btn primary small" id="accept-btn">Accept</button>
+      <button type="button" class="btn small" id="reject-btn">Reject (keep original)</button>
+    </div>
+    <form id="custom-form" class="custom-form">
+      <label for="custom-input">Custom edit</label>
+      <input type="text" id="custom-input" autocomplete="off" spellcheck="false">
+      <button type="submit" class="btn small">Apply</button>
+    </form>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
