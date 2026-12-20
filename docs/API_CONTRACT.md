@@ -95,6 +95,13 @@ These operational counters are not the assignment's labelled-dataset
 precision, recall, F1, correction-accuracy, or false-correction-rate metrics;
 those belong in the evaluation script.
 
+## `GET /` and `GET /api`
+
+`GET /` serves the interactive web interface (`templates/index.html` with
+`static/js/app.js` and `static/css/style.css`), which calls `/check` and
+`/feedback` from the browser. `GET /api` returns the service name and the
+endpoint list as JSON.
+
 ## Logging and privacy
 
 By default, the terminal receives only the selected engine, input character
