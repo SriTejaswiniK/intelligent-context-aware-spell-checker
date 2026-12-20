@@ -136,3 +136,27 @@ def test_baseline_corrects_non_words_without_changing_valid_words():
     assert result["corrected_text"] == "I will receive the package."
     assert result["meta"]["scorer"] == "dictionary-edit-distance"
     assert result["issues"][0]["type"] == "non_word"
+
+
+# ---- evaluation-driven regression tests for the Hinglish gates (found by evaluate.py)
+def test_english_typo_inside_code_mixed_sentence_is_still_corrected():
+    r = engine().check("Meeting ka time tomorow subah hai", multilingual=True)
+    assert r["corrected_text"] == "Meeting ka time tomorrow subah hai"
+
+
+def test_chat_abbreviation_is_not_forced_to_an_english_word():
+    assert engine().check("Kal subah plz mujhe call krdo", multilingual=True)["issues"] == []
+
+
+def test_single_lexicon_collision_does_not_turn_english_sentence_into_code_mixed():
+    # 'lage' is in the Hinglish lexicon, but it is also a typo of 'large' in an English sentence
+    r = engine().check("The algorithim runs on lage files.", multilingual=True)
+    assert {"algorithim", "lage"} <= {i["original"] for i in r["issues"]}
+
+
+def test_honorific_abbreviations_are_protected():
+    assert engine().check("We thank Dr. Rao and Mr. Iyer for the feedback.")["issues"] == []
+
+
+def test_abbreviation_period_does_not_split_sentence():
+    assert len(split_sentences("We thank Dr. Rao and Mr. Iyer. Next topic.")) == 2

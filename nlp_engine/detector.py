@@ -41,8 +41,20 @@ def tokenize(text: str) -> List[Token]:
     return [Token(m.group(), m.start(), m.end(), i) for i, m in enumerate(_WORD_RE.finditer(text))]
 
 
+_ABBREV_END = _re.compile(r"(?:^|[\s(])(?:dr|mr|mrs|ms|prof|jr|sr|st|vs|etc|fig|eq|no|e\.g|i\.e)\.$", _re.IGNORECASE)
+
+
 def split_sentences(text: str) -> List[Tuple[int, int]]:
-    spans = [(m.start(), m.end()) for m in _SENT_RE.finditer(text) if m.group().strip()]
+    """(start, end) character spans of sentences. A period after a known abbreviation (Dr., Mr., e.g., vs.)
+    does not end a sentence, so 'Dr. Rao' stays in one sentence (matters for name protection and context)."""
+    spans: List[Tuple[int, int]] = []
+    for m in _SENT_RE.finditer(text):
+        if not m.group().strip():
+            continue
+        if spans and _ABBREV_END.search(text[spans[-1][0]:spans[-1][1]].rstrip()):
+            spans[-1] = (spans[-1][0], m.end())      # previous "sentence" ended in an abbreviation: merge
+        else:
+            spans.append((m.start(), m.end()))
     return spans or [(0, len(text))]
 
 

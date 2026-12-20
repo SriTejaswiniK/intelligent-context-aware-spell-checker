@@ -201,7 +201,7 @@ class ProposedEngine:
             has_ctx = self.scorer.name != "none"
 
             if non_word:
-                if multilingual and ml.low_english_fit(sent_words, bs["score"]).bypass:
+                if multilingual and ml.low_english_fit(sent_words, bs["dist"], len(lw)).bypass:
                     continue
                 margin = bs["score"] - (scored[ranked[1]]["score"] if len(ranked) > 1 else 0.0)
                 status = "corrected" if (bs["score"] >= cfg.nonword_auto and margin >= cfg.nonword_margin) else "uncertain"
